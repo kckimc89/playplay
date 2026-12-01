@@ -1,4 +1,4 @@
-const CACHE='joy-playground-v25';
+const CACHE='joy-playground-v26';
 const ROOT=new URL('./',self.location.href);
 const INDEX=new URL('index.html',ROOT).href;
 const ASSETS=['index.html','icon-180.png','icon-192.png','icon-512.png','manifest.webmanifest'];
