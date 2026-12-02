@@ -1,7 +1,7 @@
-const CACHE='joy-playground-v40';
+const CACHE='joy-playground-v41';
 const ROOT=new URL('./',self.location.href);
 const INDEX=new URL('index.html',ROOT).href;
-const ASSETS=['index.html','icon-180.png','icon-192.png','icon-512.png','manifest.webmanifest','drum-stage.jpg','drum-kick.jpg','drum-snare.jpg','drum-tom.jpg','drum-cymbal.jpg','drum-double.jpg','drum-groove.jpg','drum-ready.jpg','drum-center.jpg','drum-nod.jpg','drum-bow.jpg','drum-left.jpg','drum-lefttom.jpg','drum-foot.jpg','drum-rightstrike.jpg','drum-leftlift.jpg','drum-bothlift.jpg','drum-bothstrike.jpg','foot-right.png','foot-left.png'];
+const ASSETS=['index.html','icon-180.png','icon-192.png','icon-512.png','manifest.webmanifest','drum-stage.jpg','drum-kick.jpg','drum-snare.jpg','drum-tom.jpg','drum-cymbal.jpg','drum-double.jpg','drum-groove.jpg','drum-ready.jpg','drum-center.jpg','drum-nod.jpg','drum-bow.jpg','drum-left.jpg','drum-lefttom.jpg','drum-foot.jpg','drum-rightstrike.jpg','drum-leftlift.jpg','drum-bothlift.jpg','drum-bothstrike.jpg','foot-right.png','foot-left.png','piano-stage.jpg'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await Promise.all(ASSETS.map(async path=>{const url=new URL(path,ROOT);const r=await fetch(url,{cache:'reload'});if(!r.ok)throw Error(path);await c.put(url.href,r);}));await self.skipWaiting();})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{await self.clients.claim();await Promise.all((await caches.keys()).filter(k=>k.startsWith('joy-playground-')&&k!==CACHE&&k!=='joy-playground-update-handoff').map(k=>caches.delete(k)));})()));
 const HANDOFF='joy-playground-update-handoff';
