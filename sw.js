@@ -1,7 +1,7 @@
-const CACHE='joy-playground-v34';
+const CACHE='joy-playground-v35';
 const ROOT=new URL('./',self.location.href);
 const INDEX=new URL('index.html',ROOT).href;
-const ASSETS=['index.html','icon-180.png','icon-192.png','icon-512.png','manifest.webmanifest'];
+const ASSETS=['index.html','icon-180.png','icon-192.png','icon-512.png','manifest.webmanifest','drum-stage.jpg'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await Promise.all(ASSETS.map(async path=>{const url=new URL(path,ROOT);const r=await fetch(url,{cache:'reload'});if(!r.ok)throw Error(path);await c.put(url.href,r);}));await self.skipWaiting();})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{await self.clients.claim();await Promise.all((await caches.keys()).filter(k=>k.startsWith('joy-playground-')&&k!==CACHE&&k!=='joy-playground-update-handoff').map(k=>caches.delete(k)));})()));
 const HANDOFF='joy-playground-update-handoff';
